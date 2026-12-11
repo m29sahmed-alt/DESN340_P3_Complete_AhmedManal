@@ -1,0 +1,824 @@
+/* GLOBAL STYLES */
+html { box-sizing: border-box; scroll-padding-top: 100px; }   /* keeps jump links from hiding under the sticky header */
+*, *:before, *:after { box-sizing: inherit; }
+
+body {
+  font-family: "Gelasio", Georgia, serif;
+  font-size: 18px;
+  line-height: 28px;
+  color: #2B2522;
+  background-color: #FAF5EE;
+}
+
+a { color: #A8482A; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #2F4A4F;
+  outline-offset: 3px;
+}
+
+/* hides a label visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* BACKGROUNDS */
+.background-cream { background-color: #FAF5EE; }
+.background-beige { background-color: #EFE3D3; }
+
+/* FONTS */
+h1 { margin: 0 0 8px; font-size: 48px; line-height: 56px; font-weight: 700; color: #2B2522; }
+h2 { margin: 0 0 12px; font-size: 32px; line-height: 40px; font-weight: 700; color: #2B2522; }
+h3 { margin: 0 0 16px; font-size: 22px; line-height: 28px; font-weight: 700; color: #2B2522; }
+p  { margin: 0 0 8px; }
+
+.heading-medium { font-size: 28px; line-height: 36px; }
+.tagline        { font-size: 28px; line-height: 36px; font-weight: 700; color: #5E524B; }
+.paragraph-large { font-size: 20px; line-height: 28px; color: #5E524B; }
+
+/* BUTTONS */
+.button,
+.button-outline {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid #A8482A;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button         { background-color: #A8482A; color: #ffffff; }
+.button:hover   { background-color: #8A3A20; border-color: #8A3A20; }
+
+.button-outline        { background-color: transparent; color: #A8482A; }
+.button-outline:hover  { background-color: #8A3A20; border-color: #8A3A20; color: #ffffff; }
+
+/* pressed: same dark brown on both button styles */
+.button:active,
+.button-outline:active { background-color: #6E2F1A; border-color: #6E2F1A; color: #ffffff; }
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* TOP BAR */
+.topbar {
+  background-color: #2F4A4F;
+  color: #FAF5EE;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding: 8px 0;
+}
+
+.topbar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* HEADER (FLEXBOX): logo left, menu and button right */
+.site-header {
+  position: sticky;   /* stays at the top of the window while the page scrolls */
+  top: 0;
+  z-index: 10;
+  background-color: #FAF5EE;
+  border-bottom: 1px solid #EFE3D3;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 16px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #2B2522;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 50%;            /* the mockup shows the logo as a circle */
+  border: 1.5px solid #2B2522;   /* espresso outline, 1.5 weight, from the Figma file */
+}
+
+.nav-list {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: block;
+  padding-bottom: 4px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  line-height: 20px;
+  color: #2B2522;
+  text-decoration: none;
+}
+
+.nav-link:hover   { color: #A8482A; }
+.nav-current      { color: #A8482A; border-bottom-color: #A8482A; }
+
+/* HAMBURGER ICON: three bars, hidden on desktop and shown in the tablet and phone media queries */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.hamburger-bar {
+  width: 100%;
+  height: 4px;
+  background-color: #2B2522;
+  border-radius: 2px;
+}
+
+/* HERO */
+.hero-section { padding: 96px 0 32px; }
+
+.hero-img {
+  width: 100%;
+  max-width: 443px;
+  margin-left: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hero-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* PRICES AT A GLANCE */
+.intro-section { padding: 32px 0 24px; }
+.intro-section .paragraph-large { margin-bottom: 24px; }
+
+.price-card {
+  height: 100%;
+  padding: 20px;
+  background-color: #EFE3D3;
+  border-radius: 12px;
+}
+
+.price-label { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; }
+.price-value { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; }
+
+/* TWO WAYS TO BUY */
+.buy-section { padding: 40px 0 56px; }
+.buy-section .heading-medium { margin-bottom: 20px; }
+
+.buy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+  padding: 32px;
+  background-color: #EFE3D3;
+  border-radius: 12px;
+}
+
+.buy-card h3,
+.buy-card p { margin: 0; }
+.buy-card p { font-size: 16px; line-height: 24px; color: #5E524B; }
+
+.signoff { margin: 8px 0 0; font-weight: 700; }
+
+/* CONTACT CALL TO ACTION */
+.cta-section { padding: 64px 0; margin-bottom: 64px; }   /* cream gap between the band and the footer */
+.cta-section .heading-medium { margin-bottom: 32px; }
+
+/* FOOTER (GRID): info on the left, map on the right, both to the page edge */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #EFE3D3;
+}
+
+.footer-info {
+  padding: 40px 12.5%;   /* 12.5% of this half = the same 80px page margin as the content above */
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footer-info p { margin: 0 0 8px; }
+.footer-brand  { font-size: 22px; line-height: 28px; font-weight: 700; }
+.footer-heading { margin: 24px 0 0; font-size: 16px; line-height: 24px; }
+
+.footer-map { min-height: 280px; }
+
+.footer-map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* NEWSLETTER FORM (FLEXBOX) */
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.newsletter-field                { flex: 1 1 120px; }
+.newsletter-field:first-child    { flex: 1.5 1 210px; }   /* the dropdown needs room for its text and arrow */
+.newsletter-form select,
+.newsletter-form input {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #5E524B;
+  background-color: #ffffff;
+  border: 1px solid #8C7F76;
+  border-radius: 8px;
+}
+
+/* custom arrow so it sits 14px in from the edge instead of hugging it */
+.newsletter-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235E524B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+}
+
+/* FORM FIELD STATES from the style tile: dark border on focus, rust border when invalid */
+.newsletter-form select:focus,
+.newsletter-form input:focus,
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: #2B2522; }
+
+.newsletter-form input:user-invalid,
+.contact-form input:user-invalid,
+.contact-form textarea:user-invalid { border-color: #A8482A; }
+
+/* PAGE INTRO (inner pages): breadcrumb, intro text and tabs or buttons */
+.page-intro { padding: 32px 0 24px; }
+.page-intro h1 { margin-bottom: 12px; }
+.page-intro .paragraph-large { margin-bottom: 0; }
+
+.breadcrumb ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.breadcrumb li + li:before { content: "/"; margin-right: 8px; }
+.breadcrumb a,
+.breadcrumb li + li:before { color: #5E524B; }
+
+/* TABS: the two class types, built on the button styles but pill shaped */
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab { border-radius: 999px; }
+
+/* CLASS DETAILS CARD (flexbox row with three columns) */
+.class-section { padding: 8px 0 48px; }
+
+.class-card {
+  padding: 40px;
+  background-color: #EFE3D3;
+  border-radius: 20px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.class-card h2 { margin-bottom: 12px; }
+
+.label-heading { margin: 24px 0 8px; font-size: 16px; line-height: 24px; }
+
+.badge {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.badge-gold { background-color: #D4A84B; color: #2B2522; }
+.badge-teal { background-color: #2F4A4F; color: #ffffff; }
+
+.schedule-list,
+.cost-list,
+.detail-list { margin: 0; padding: 0; list-style: none; }
+
+.schedule-list li { display: flex; gap: 16px; }
+.schedule-list strong { flex: 0 0 40px; }
+
+.cost-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.detail-list { padding-left: 20px; list-style: disc; }
+
+.price-big { margin: 0; font-size: 48px; line-height: 56px; font-weight: 700; }
+.small-note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #5E524B; }
+.action-button { margin-top: 32px; }
+
+/* class photo: 2 by 3 arched crop (rounded corners with overflow hidden) */
+.class-img {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  margin-left: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.class-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* WHAT TO EXPECT (grid with four columns) */
+.expect-section { padding: 16px 0 40px; }
+
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the number circle is placed with absolute positioning inside its relative card */
+.step-card {
+  position: relative;
+  padding: 72px 24px 24px;
+  background-color: #EFE3D3;
+  border-radius: 12px;
+}
+
+.step-number {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #2B2522;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.step-card h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; }
+.step-card p  { margin: 0; font-size: 16px; line-height: 24px; color: #5E524B; }
+
+/* NOTES FOR THE DAY (accordion made with details and summary) */
+.notes-section { padding: 16px 0 72px; }
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.accordion-item {
+  border: 1px solid #2B2522;
+  border-radius: 8px;
+  background-color: #FAF5EE;
+}
+
+.accordion-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-item summary::-webkit-details-marker { display: none; }
+.accordion-item summary:after { content: "+"; font-size: 24px; line-height: 24px; }
+.accordion-item[open] summary:after { content: "\2212"; }
+.accordion-item summary:focus-visible { outline: 3px solid #2F4A4F; outline-offset: 3px; border-radius: 8px; }
+
+.accordion-body {
+  margin: 0 20px;
+  padding: 16px 0 20px;
+  border-top: 1px solid #8C7F76;
+}
+
+.accordion-body p { margin: 0; font-size: 16px; line-height: 24px; }
+.accordion-body ul { margin: 0; padding-left: 20px; font-size: 16px; line-height: 24px; }
+
+/* WORKSHOPS + FIRING PAGE */
+
+/* workshop cards: photo, text and button inside a beige card */
+.workshops-section { padding: 16px 0 24px; }
+
+.workshop-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  background-color: #EFE3D3;
+  border-radius: 12px;
+}
+
+.workshop-img {
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.workshop-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workshop-card h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; }
+.workshop-card p  { margin: 0 0 24px; font-size: 16px; line-height: 24px; color: #5E524B; }
+.workshop-card .button-outline { align-self: flex-start; margin-top: auto; }
+
+/* the "stay tuned" card has only a heading, centred in the card */
+.workshop-card-message { justify-content: center; }
+.workshop-card-message h3 { margin: 0; font-size: 22px; }
+
+/* custom firing: intro text, notice and table */
+.firing-section { padding: 24px 0 16px; }
+.firing-section p { font-size: 16px; line-height: 24px; }
+
+/* notice: light yellow background, dark yellow text and gold border from the style tile */
+.notice {
+  margin: 24px 0;
+  padding: 12px 16px;
+  background-color: #FFF1C1;
+  border: 1px solid #D4A84B;
+  border-radius: 8px;
+  color: #7A5A00;
+  font-weight: 700;
+}
+
+.table-wrap { overflow-x: auto; }
+
+.firing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.firing-table th,
+.firing-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* header row beige, then rows alternate white and beige (white is the table row colour in the style tile) */
+.firing-table thead tr { background-color: #EFE3D3; }
+.firing-table tbody tr:nth-child(odd)  { background-color: #ffffff; }
+.firing-table tbody tr:nth-child(even) { background-color: #EFE3D3; }
+
+/* how firing works: reuses the step cards, three across */
+.how-section { padding: 24px 0 32px; }
+.step-list-three { grid-template-columns: repeat(3, 1fr); }
+
+/* questions about firing: heading on the left, button on the right */
+.questions-section { padding: 0 0 64px; }
+
+.questions-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 40px;
+  background-color: #EFE3D3;
+  border-radius: 12px;
+}
+
+.questions-card h2 { margin: 0; font-size: 28px; line-height: 36px; }
+
+/* CONTACT PAGE */
+
+/* contact details and opening hours: two beige cards side by side */
+.contact-section { padding: 8px 0 24px; }
+
+.contact-card {
+  height: 100%;
+  padding: 32px;
+  background-color: #EFE3D3;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contact-list,
+.social-list,
+.hours-list { margin: 0; padding: 0; list-style: none; }
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.contact-list img { flex: 0 0 20px; margin-top: 2px; }
+.contact-label { display: block; color: #5E524B; }
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+
+.social-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.hours-heading { margin: 0 0 16px; font-size: 16px; line-height: 24px; }
+
+.hours-list li {
+  display: flex;
+  gap: 16px;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.hours-list span:first-child { flex: 0 0 50%; }
+.hours-note { margin: 16px 0 0; font-size: 14px; line-height: 20px; color: #5E524B; }
+
+/* map: full width image with rounded corners */
+.map-section { padding: 24px 0 8px; }
+
+.map-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1120 / 460;
+  object-fit: cover;
+}
+
+/* quick message form (GRID): name, phone and email stack on the left, the message spans three rows on the right */
+.message-section { padding: 32px 0 72px; }
+.message-section p { font-size: 14px; line-height: 20px; }
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #2B2522;
+  background-color: #ffffff;
+  border: 1px solid #8C7F76;
+  border-radius: 8px;
+}
+
+.contact-form ::placeholder { color: #5E524B; opacity: 1; }
+
+.contact-form textarea {
+  display: block;
+  height: 100%;
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-field-message { grid-column: 2; grid-row: 1 / span 3; }
+
+/* the send button sits under both columns, on the right */
+.contact-form .button { grid-column: span 2; justify-self: end; }
+
+/* MEDIA QUERIES (overrides, so they stay at the bottom) */
+
+/* SMALL LAPTOP: 769px to 1023px (the three-column card gets too tight here) */
+@media screen and (max-width: 1023px) and (min-width: 769px) {
+
+  /* header: tighter spacing so the logo, menu and button stay on one line */
+  .header-inner { gap: 16px; }
+  .brand { font-size: 20px; }
+  .nav-list { gap: 20px; }
+  .site-header .button { padding: 12px 20px; }
+
+  /* description on the first row, cost and photo share the second */
+  .class-card .col-lg-5 { flex-basis: 100%; }
+  .class-card .col-lg-4 { flex-basis: 66.6667%; }
+  .class-card .col-lg-3 { flex-basis: 33.3333%; }
+
+  .step-list { grid-template-columns: repeat(2, 1fr); }
+
+  /* workshops + firing page: three firing steps still fit across */
+  .step-list-three { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* TABLET: 481px to 768px */
+@media screen and (max-width: 768px) and (min-width: 481px) {
+
+  /* header: menu and button out, hamburger in */
+  .site-header nav,
+  .site-header .button { display: none; }
+  .hamburger { display: flex; }
+
+  h1 { font-size: 40px; line-height: 48px; }
+  h2 { font-size: 28px; line-height: 36px; }
+  .heading-medium,
+  .tagline { font-size: 24px; line-height: 32px; }
+
+  .hero-section { padding: 56px 0 24px; }
+  .hero-img { margin: 0 auto; }
+
+  /* footer stacks: info on top, map below */
+  .site-footer { grid-template-columns: 1fr; }
+  .footer-map { height: 320px; }
+
+  /* pottery classes pages: card columns stack, steps in two columns */
+  .class-card { padding: 32px; }
+  .class-img { margin: 24px 0 0; }
+  .step-list { grid-template-columns: repeat(2, 1fr); }
+
+  /* workshops + firing page: heading size in the questions card */
+  .questions-card h2 { font-size: 24px; line-height: 32px; }
+}
+
+/* SMARTPHONE: 480px and below */
+@media screen and (max-width: 480px) {
+
+  /* header: menu and button out, hamburger in, smaller logo text */
+  .site-header nav,
+  .site-header .button { display: none; }
+  .hamburger { display: flex; }
+  .header-inner { padding: 12px 0; }
+  .brand { font-size: 20px; }
+
+  .topbar-inner { flex-direction: column; }
+
+  /* type scaled down so no headline runs past three lines */
+  h1 { font-size: 32px; line-height: 40px; }
+  h2 { font-size: 24px; line-height: 32px; }
+  h3 { font-size: 20px; line-height: 28px; }
+  .heading-medium,
+  .tagline { font-size: 20px; line-height: 28px; }
+  .paragraph-large { font-size: 18px; }
+
+  /* body text and controls stay at 16px or more */
+  .price-label,
+  .small-note,
+  .breadcrumb ul,
+  .topbar,
+  .badge,
+  .footer-info,
+  .newsletter-form select,
+  .newsletter-form input { font-size: 16px; line-height: 24px; }
+  .button,
+  .button-outline { font-size: 16px; }
+
+  .hero-section { padding: 32px 0 16px; }
+  .intro-section { padding: 24px 0 16px; }
+  .buy-section { padding: 24px 0 40px; }
+  .cta-section { padding: 40px 0; margin-bottom: 40px; }
+  .buy-card { padding: 24px; }
+
+  /* buttons fill the width so they are easy to tap */
+  .button-group { flex-direction: column; }
+  .button-group a,
+  .buy-card .button-outline,
+  .cta-section .button { width: 100%; }
+  .buy-card .button-outline { overflow-wrap: anywhere; }
+
+  /* footer stacks: info on top, map below */
+  .site-footer { grid-template-columns: 1fr; }
+  .footer-map { height: 240px; }
+  .footer-info { padding: 32px 6%; }
+  .newsletter-field { flex-basis: 100%; }
+  .newsletter-form .button { width: 100%; }
+
+  /* pottery classes pages: tabs and buttons fill the width, everything stacks */
+  .page-intro { padding: 24px 0 16px; }
+  .tab-list { flex-direction: column; margin-top: 24px; }
+  .tab,
+  .action-button { width: 100%; }
+  .class-section { padding: 8px 0 32px; }
+  .class-card { padding: 24px; }
+  .class-card h2 { font-size: 24px; line-height: 32px; }
+  .class-img { margin: 24px 0 0; }
+  .price-big { font-size: 40px; line-height: 48px; }
+  .step-list { grid-template-columns: 1fr; }
+  .step-list-three { grid-template-columns: 1fr; }
+  .accordion-item summary { padding: 14px 16px; }
+  .accordion-body { margin: 0 16px; }
+
+  /* workshops + firing page: buttons fill the width, headings step down, table cells tighter */
+  .workshop-card .button-outline { align-self: stretch; overflow-wrap: anywhere; }
+  .workshop-card-message h3 { font-size: 20px; line-height: 28px; }
+  .firing-table th,
+  .firing-table td { padding: 10px 12px; }
+  .questions-card { flex-direction: column; align-items: stretch; padding: 24px; }
+  .questions-card h2 { font-size: 24px; line-height: 32px; }
+  .questions-card .button { width: 100%; }
+
+  /* contact page: smaller cards, squarer map, text back up to 16px, form stacks in one column */
+  .contact-card { padding: 24px; }
+  .social-list li,
+  .hours-list li,
+  .hours-note,
+  .message-section p { font-size: 16px; line-height: 24px; }
+  .map-card img { aspect-ratio: 4 / 3; }
+  .message-section { padding: 24px 0 48px; }
+  .contact-form { grid-template-columns: 1fr; }
+  .contact-form input,
+  .contact-form textarea { font-size: 16px; }
+  .contact-form textarea { min-height: 160px; }
+  .form-field-message { grid-column: auto; grid-row: auto; }
+  .contact-form .button { grid-column: auto; justify-self: stretch; }
+}
